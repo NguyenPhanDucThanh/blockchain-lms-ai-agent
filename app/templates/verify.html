@@ -1,0 +1,33 @@
+{% extends "layout.html" %} {% block content %}
+<div class="card">
+  <h2>Verify Certificate</h2>
+  <form method="post" action="{{ url_for('verify_cert') }}" class="row">
+    <input
+      name="token_id"
+      required
+      class="input small"
+      placeholder="Token ID e.g. 1"
+      value="{{ prefill or '' }}"
+    />
+    <button type="submit" class="btn">Verify</button>
+  </form>
+
+  {% if result is not none %} {% if result %}
+  <div class="divider"></div>
+  <div class="kv">
+    <div><b>Token ID</b><span>#{{ result.token_id }}</span></div>
+    <div><b>Student</b><span>{{ result.student_name }}</span></div>
+    <div><b>Course</b><span>{{ result.course_name }}</span></div>
+    <div><b>Issue Date</b><span>{{ result.issue_date }}</span></div>
+    <div><b>Valid</b><span>{{ '✅' if result.valid else '❌' }}</span></div>
+    <div><b>Owner</b><span class="mono">{{ result.owner }}</span></div>
+    <div>
+      <b>Metadata URI</b
+      ><span class="mono">{{ result.metadata_uri or '—' }}</span>
+    </div>
+  </div>
+  {% else %}
+  <div class="alert error">Token not found.</div>
+  {% endif %} {% endif %}
+</div>
+{% endblock %}

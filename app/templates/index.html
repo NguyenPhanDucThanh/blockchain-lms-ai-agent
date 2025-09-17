@@ -1,0 +1,46 @@
+{% extends "layout.html" %} {% block content %}
+<section class="grid-2">
+  <div class="card">
+    <h2>AI Agent (Chat)</h2>
+    <p class="muted">Try: <code>verify token 1</code> · <code>help</code></p>
+    <form method="post" action="/chat" id="chat-form" class="row">
+      <input
+        type="text"
+        name="message"
+        placeholder="e.g., verify token 1"
+        required
+        class="input"
+      />
+      <button type="submit" class="btn">Send</button>
+    </form>
+    <pre id="chat-reply" class="terminal"></pre>
+  </div>
+  <div class="card">
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><b>Issue</b> an NFT certificate to a student wallet.</li>
+      <li><b>Verify</b> the certificate on-chain by Token ID.</li>
+      <li><b>AI Agent</b> can call on-chain verification for you.</li>
+    </ol>
+    <a href="{{ url_for('issue_form') }}" class="btn ghost"
+      >Issue a Certificate →</a
+    >
+  </div>
+</section>
+<script>
+  const form = document.getElementById("chat-form");
+  const reply = document.getElementById("chat-reply");
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const data = new FormData(form);
+    const message = data.get("message");
+    const res = await fetch("/chat", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ message }),
+    });
+    const json = await res.json();
+    reply.textContent = json.reply;
+  });
+</script>
+{% endblock %}

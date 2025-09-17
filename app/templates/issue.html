@@ -1,0 +1,63 @@
+{% extends "layout.html" %} {% block content %}
+<div class="card">
+  <h2>Issue Certificate</h2>
+  <form method="post" action="{{ url_for('issue_cert') }}" class="form">
+    <label>
+      <span>Student Address (0x…)</span>
+      <input
+        name="student_address"
+        required
+        class="input"
+        placeholder="0x..."
+      />
+    </label>
+    <div class="row">
+      <label class="flex">
+        <span>Student Name</span>
+        <input
+          name="student_name"
+          required
+          class="input"
+          placeholder="Alice Nguyen"
+        />
+      </label>
+      <label class="flex">
+        <span>Course Name</span>
+        <input
+          name="course_name"
+          required
+          class="input"
+          placeholder="Blockchain 101"
+        />
+      </label>
+    </div>
+    <label>
+      <span>Metadata URI (optional)</span>
+      <input
+        name="metadata_uri"
+        class="input"
+        placeholder="ipfs://... or https://..."
+      />
+    </label>
+    <button type="submit" class="btn">Issue</button>
+  </form>
+
+  {% if token_info %}
+  <div class="divider"></div>
+  <h3>Issued Successfully</h3>
+  <div class="kv">
+    <div><b>Token ID</b><span>#{{ token_info.token_id }}</span></div>
+    <div><b>Tx Hash</b><span class="mono">{{ token_info.tx }}</span></div>
+    <div><b>Owner</b><span class="mono">{{ token_info.owner }}</span></div>
+    <div><b>Course</b><span>{{ token_info.course }}</span></div>
+  </div>
+  <p>
+    <a
+      class="btn ghost"
+      href="{{ url_for('verify_form') }}?token={{ token_info.token_id }}"
+      >Verify this token →</a
+    >
+  </p>
+  {% endif %}
+</div>
+{% endblock %}
